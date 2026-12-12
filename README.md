@@ -1,9 +1,13 @@
 # Spectra Client
 
-Official website for Spectra, a Minecraft Java 1.21.11 Fabric client.
+Minecraft Java 1.21.11 • Fabric • Java 21
 
 Website: https://spectra-client.bond
 
-Static HTML, CSS and JavaScript. Cloudflare Pages: no build command, output directory `.`.
+Build: `./gradlew build`.
 
-© 2026 Spectra / CJ-RCV. All rights reserved for original website content. See [LICENSE](LICENSE).
+The menu video is not redistributed in this source repository. A permitted MP4 can be placed at `src/client/resources/assets/profps/video/background.mp4` (60 FPS, slowed to 0.8x beforehand). Without the video, the vanilla background is used.
+
+The website lives in `site/`. Cloudflare Pages: use `main`, no build command, output directory `site`.
+
+© 2026 Spectra / CJ-RCV. Original modifications and website: all rights reserved. Inherited CC0 code: see LICENSE-CC0. Third-party assets retain their respective licenses.

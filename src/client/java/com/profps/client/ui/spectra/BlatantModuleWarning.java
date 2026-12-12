@@ -1,0 +1,41 @@
+package com.profps.client.ui.spectra;
+
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.ConfirmScreen;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+
+import java.util.Set;
+
+/** Confirmation gate required before enabling modules that alter vanilla reach, velocity or movement. */
+final class BlatantModuleWarning {
+	private static final Set<String> MODULE_IDS = Set.of(
+			"reach", "velocity", "flight", "noclip", "waterwalk", "boatfly", "teleporter");
+
+	private BlatantModuleWarning() {}
+
+	static boolean requiresConfirmation(String moduleId) {
+		return moduleId != null && MODULE_IDS.contains(moduleId);
+	}
+
+	static Set<String> moduleIds() {
+		return MODULE_IDS;
+	}
+
+	static void show(MinecraftClient client, Screen returnTo,
+			SpectraModules.Module module, Runnable enable) {
+		if (client == null || module == null || enable == null) return;
+		Text title = Text.literal("BLATANT FLAG RISK")
+				.formatted(Formatting.RED, Formatting.BOLD);
+		Text message = Text.literal(module.name
+				+ " directly changes vanilla multiplayer reach, knockback, movement, or packet timing. "
+				+ "Servers can detect this immediately and may flag, kick, or ban you. Enable anyway?");
+		Text yes = Text.literal("Enable Anyway").formatted(Formatting.RED);
+		Text no = Text.literal("Cancel");
+		client.setScreen(new ConfirmScreen(confirmed -> {
+			if (confirmed) enable.run();
+			client.setScreen(returnTo);
+		}, title, message, yes, no));
+	}
+}
