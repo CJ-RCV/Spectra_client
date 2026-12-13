@@ -165,10 +165,11 @@ public final class ProFPSClient implements ClientModInitializer {
 		antiFireball = new AntiFireballController(config);
 		RememberController remember = new RememberController(config);
 		schematicBuild = new SchematicBuildController(config, remember);
-		FlightController flight = new FlightController(config);
 		noClip = new com.profps.client.classics.NoClipController(config);
+		FlightController flight = new FlightController(config, noClip::isActive);
 		SpamController spam = new SpamController(config);
-		WaterWalkController waterWalk = new WaterWalkController(config);
+		WaterWalkController waterWalk = new WaterWalkController(config, () ->
+				!com.profps.client.classics.MovementPriorityPolicy.allowWaterWalk(noClip.isActive(), flight.isActive()));
 		BoatFlyController boatFly = new BoatFlyController(config);
 		TeleporterController teleporter = new TeleporterController(config);
 		AutoBedController autoBed = new AutoBedController(config);
