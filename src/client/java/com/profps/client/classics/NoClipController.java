@@ -149,10 +149,11 @@ public final class NoClipController {
 	 * server thread rather than written across it.
 	 */
 	private void mirrorToIntegratedServer(MinecraftClient client, boolean noClip) {
-		if (client.getServer() == null || client.player == null) return;
+		var integratedServer = client.getServer();
+		if (integratedServer == null || client.player == null) return;
 		java.util.UUID uuid = client.player.getUuid();
-		client.getServer().execute(() -> {
-			ServerPlayerEntity server = client.getServer().getPlayerManager().getPlayer(uuid);
+		integratedServer.execute(() -> {
+			ServerPlayerEntity server = integratedServer.getPlayerManager().getPlayer(uuid);
 			if (server != null) server.noClip = noClip;
 		});
 	}

@@ -13,10 +13,12 @@ import java.security.SecureRandom;
 /** Holds the player at a water surface instead of sinking; sneaking dives. */
 public final class WaterWalkController {
 	private final ProFPSConfig config;
+	private final java.util.function.BooleanSupplier movementOwned;
 	private final SecureRandom rng = new SecureRandom();
 
-	public WaterWalkController(ProFPSConfig config) {
+	public WaterWalkController(ProFPSConfig config, java.util.function.BooleanSupplier movementOwned) {
 		this.config = config;
+		this.movementOwned = movementOwned;
 	}
 
 	public void tick(MinecraftClient client) {
@@ -25,7 +27,7 @@ public final class WaterWalkController {
 				|| !player.isAlive() || player.isSpectator()) {
 			return;
 		}
-		if (player.isSneaking() || player.getAbilities().flying || player.isGliding()) {
+		if (movementOwned.getAsBoolean() || player.hasVehicle() || player.isSneaking() || player.getAbilities().flying || player.isGliding()) {
 			return;
 		}
 
