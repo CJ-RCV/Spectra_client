@@ -9,20 +9,27 @@ import net.minecraft.util.math.Vec2f;
 /** Creative-style flight: drives player velocity from movement input every tick. */
 public final class FlightController {
 	private final ProFPSConfig config;
+	private final java.util.function.BooleanSupplier noClipActive;
+	private boolean active;
 
-	public FlightController(ProFPSConfig config) {
+	public FlightController(ProFPSConfig config, java.util.function.BooleanSupplier noClipActive) {
 		this.config = config;
+		this.noClipActive = noClipActive;
 	}
 
+	public boolean isActive() { return active; }
+
 	public void tick(MinecraftClient client) {
+		active = false;
 		ClientPlayerEntity player = client.player;
 		if (!config.enabled || !config.flightEnabled || player == null || client.world == null
-				|| !player.isAlive() || player.isSpectator()) {
+				|| !player.isAlive() || player.isSpectator() || player.hasVehicle() || player.isGliding()) {
 			return;
 		}
 		// NoClip drives velocity too, and it ticks first; overwriting it here would cancel its
 		// easing and strand the player mid-block.
-		if (config.noClipEnabled) return;
+		if (!MovementPriorityPolicy.allowFlight(noClipActive.getAsBoolean())) return;
+		active = true;
 		// Blocks per tick.
 		double speed = 0.13 * MathHelper.clamp(config.flightSpeed, 1, 10);
 
